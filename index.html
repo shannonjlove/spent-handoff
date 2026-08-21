@@ -8,13 +8,27 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0a0b12;
-      --surface: #12141f;
+      /* Spent Brand Palette */
+      --ink-950: #0a0b12;
+      --ink-900: #12141f;
+      --ink-800: #1a1d2e;
       --text: #e9e9ed;
       --muted: #8d8fa6;
-      --accent: #9184d9;
+      --gold-600: #c9a961;
+      --gold-500: #d4b574;
+      --gold-400: #dfc287;
+      --gold-300: #e9d0a0;
+      --ice-600: #4a9fb5;
+      --ice-400: #7ab8d1;
+      --ice-300: #a8d5e8;
       --up: #63c295;
       --down: #d96b6b;
+
+      /* Aliases */
+      --bg: var(--ink-950);
+      --surface: var(--ink-900);
+      --accent: var(--gold-500);
+      --blur-glass: rgba(10, 11, 18, 0.8);
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; height: 100%; overflow-x: hidden; }
@@ -34,26 +48,38 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      background: linear-gradient(135deg, #0a0b12 0%, #12141f 100%);
+      background: linear-gradient(135deg, var(--ink-950) 0%, var(--ink-900) 100%);
+    }
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.4;
     }
     .hero-canvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
+      z-index: 2;
     }
     .hero-overlay {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 50%, transparent 0%, rgba(10,11,18,0.7) 100%);
+      background:
+        radial-gradient(circle at 50% 50%, rgba(145,132,217,0.1) 0%, rgba(10,11,18,0.85) 100%),
+        linear-gradient(180deg, transparent 0%, rgba(10,11,18,0.9) 100%);
       pointer-events: none;
+      z-index: 1;
     }
     .hero-content {
       position: relative;
       z-index: 10;
       text-align: center;
       color: white;
-      text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+      text-shadow: 0 4px 30px rgba(0,0,0,0.7);
     }
     .hero-content h1 {
       font-size: clamp(2rem, 8vw, 4.5rem);
@@ -114,15 +140,17 @@
       transition: all 0.3s ease;
     }
     .metric-card:hover {
-      border-color: var(--accent);
+      border-color: var(--gold-500);
       transform: translateY(-5px);
+      box-shadow: 0 8px 24px rgba(212, 181, 116, 0.1);
     }
     .metric-value {
       font-size: 2.5rem;
       font-weight: 700;
-      color: var(--accent);
+      color: var(--gold-300);
       margin: 1rem 0;
       font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 20px rgba(233, 208, 160, 0.2);
     }
     .metric-label {
       font-size: 0.875rem;
@@ -301,6 +329,9 @@
 
 <!-- Hero Section with Trend Coaster -->
 <section class="hero">
+  <video class="hero-video" autoplay muted loop playsinline>
+    <source src="./src/trend-coaster.mp4" type="video/mp4">
+  </video>
   <div id="hero-container" class="hero-canvas"></div>
   <div class="hero-overlay"></div>
   <div class="hero-content">

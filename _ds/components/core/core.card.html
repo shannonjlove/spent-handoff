@@ -1,0 +1,38 @@
+<!-- @dsCard group="Components" viewport="700x420" name="Core" subtitle="Button, Tag, NetWorthBadge, EpisodeCard" -->
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{background:var(--surface-page);margin:0;padding:24px;font-family:var(--font-body)}.row{display:flex;gap:16px;align-items:center;margin-bottom:20px;flex-wrap:wrap}</style>
+<div id="root"></div>
+<script type="text/babel">
+const {Button,Tag,NetWorthBadge,EpisodeCard}=window.SpentDesignSystem_8454db;
+function Demo(){
+  return (
+    <div>
+      <div className="row">
+        <Button variant="primary">Watch the Episode</Button>
+        <Button variant="secondary">Read the Story</Button>
+        <Button variant="ghost">Skip</Button>
+        <Button variant="primary" disabled>Locked</Button>
+      </div>
+      <div className="row">
+        <Tag tone="gold">Segment 3</Tag>
+        <Tag tone="gain">Riches</Tag>
+        <Tag tone="loss">Bankrupt</Tag>
+        <Tag tone="neutral">S1 · E04</Tag>
+      </div>
+      <div className="row">
+        <NetWorthBadge amount="$171.5B" direction="up" caption="Current Net Worth" />
+        <NetWorthBadge amount="Bankrupt" direction="down" caption="2010" />
+      </div>
+      <div className="row">
+        <EpisodeCard title="Nicolas Cage" subject="From a $150M fortune to $6.3M in IRS debt" tag="S1 · E04" netWorth="$25 Million" direction="up" />
+        <EpisodeCard title="Bill Cosby" subject="Jell-O money couldn't buy back a legacy" tag="S1 · E06" netWorth="$400 Million" direction="down" thumbnailColor="var(--ink-800)" />
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
