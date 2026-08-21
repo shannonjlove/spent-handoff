@@ -1,0 +1,14 @@
+{
+  "name": "spent-handoff",
+  "version": "1.0.0",
+  "description": "Spent: Net Worth Documentary Series — Strategic Handoff with animated metrics and 3D Trend Coaster hero",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  }
+}

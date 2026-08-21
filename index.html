@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spent: Net Worth Documentary Series — Strategic Handoff</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0b12;
+      --surface: #12141f;
+      --text: #e9e9ed;
+      --muted: #8d8fa6;
+      --accent: #9184d9;
+      --up: #63c295;
+      --down: #d96b6b;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; overflow-x: hidden; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0a0b12 0%, #12141f 100%);
+    }
+    .hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, transparent 0%, rgba(10,11,18,0.7) 100%);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      color: white;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+    }
+    .hero-content h1 {
+      font-size: clamp(2rem, 8vw, 4.5rem);
+      margin: 0 0 0.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .hero-content p {
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      margin: 0;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .scroll-hint {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-10px); } }
+
+    /* Sections */
+    section {
+      min-height: 100vh;
+      padding: 80px 60px;
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      margin: 0 0 1.5rem;
+      letter-spacing: -0.015em;
+    }
+
+    /* Metrics Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin: 3rem 0;
+    }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid #262a3f;
+      border-radius: 12px;
+      padding: 30px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    .metric-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-5px);
+    }
+    .metric-value {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 1rem 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-label {
+      font-size: 0.875rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .metric-desc {
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-top: 0.5rem;
+    }
+
+    /* Revenue Breakdown */
+    .revenue-model {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin: 3rem 0;
+    }
+    .revenue-item {
+      background: linear-gradient(135deg, rgba(145, 132, 217, 0.1) 0%, rgba(99, 194, 149, 0.05) 100%);
+      border: 1px solid rgba(145, 132, 217, 0.2);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .revenue-item h4 {
+      margin: 0 0 1rem;
+      font-size: 1rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .revenue-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(233, 233, 237, 0.1);
+      border-radius: 3px;
+      overflow: hidden;
+      margin: 1rem 0;
+    }
+    .revenue-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--up));
+      animation: fillBar 1s ease-out forwards;
+    }
+    @keyframes fillBar { from { width: 0; } }
+    .revenue-range {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Timeline/Workflow */
+    .workflow {
+      position: relative;
+      padding: 3rem 0;
+    }
+    .workflow-step {
+      display: flex;
+      gap: 30px;
+      margin: 2rem 0;
+      opacity: 0;
+      animation: slideIn 0.6s ease-out forwards;
+    }
+    .workflow-step:nth-child(1) { animation-delay: 0.1s; }
+    .workflow-step:nth-child(2) { animation-delay: 0.2s; }
+    .workflow-step:nth-child(3) { animation-delay: 0.3s; }
+    .workflow-step:nth-child(4) { animation-delay: 0.4s; }
+    .workflow-step:nth-child(5) { animation-delay: 0.5s; }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+
+    .step-num {
+      min-width: 50px;
+      height: 50px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--bg);
+      flex-shrink: 0;
+    }
+    .step-content h4 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+    }
+    .step-content p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* KPI Table */
+    .kpi-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2rem 0;
+    }
+    .kpi-table th {
+      text-align: left;
+      padding: 1rem;
+      border-bottom: 2px solid var(--accent);
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .kpi-table td {
+      padding: 1rem;
+      border-bottom: 1px solid #262a3f;
+    }
+    .kpi-table tr:hover {
+      background: rgba(145, 132, 217, 0.05);
+    }
+
+    /* Niche Rankings */
+    .niche-rank {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 1rem;
+      background: var(--surface);
+      border-radius: 8px;
+      margin: 1rem 0;
+    }
+    .rank-num {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 40px;
+    }
+    .rank-info { flex: 1; }
+    .rank-stars {
+      font-size: 1.2rem;
+      color: var(--up);
+      letter-spacing: 2px;
+    }
+
+    /* Callouts */
+    .callout {
+      background: rgba(145, 132, 217, 0.15);
+      border-left: 4px solid var(--accent);
+      padding: 1.5rem;
+      border-radius: 4px;
+      margin: 2rem 0;
+    }
+    .callout strong {
+      color: var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      padding: 4rem 2rem;
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid #262a3f;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      section {
+        padding: 60px 30px;
+      }
+      h2 {
+        font-size: 2rem;
+      }
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+      .workflow-step {
+        flex-direction: column;
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Hero Section with Trend Coaster -->
+<section class="hero">
+  <div id="hero-container" class="hero-canvas"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>Spent</h1>
+    <p>Net Worth — YouTube Documentary Series Handoff</p>
+  </div>
+  <div class="scroll-hint">SCROLL TO EXPLORE</div>
+</section>
+
+<!-- Project Overview -->
+<section>
+  <h2>The Concept</h2>
+  <p>
+    An evergreen YouTube documentary series profiling celebrities through the prism of their spending habits.
+    Each episode chronicles the financial ups, downs, and unexpected turns that shaped their net worth,
+    combining premium cinematic production with compelling financial narratives.
+  </p>
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-label">Target Episode Length</div>
+      <div class="metric-value">25–40 min</div>
+      <div class="metric-desc">Sweet spot for audience retention</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Publishing Frequency</div>
+      <div class="metric-value">2/month</div>
+      <div class="metric-desc">Premium documentaries</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Target Audience</div>
+      <div class="metric-value">25–54</div>
+      <div class="metric-desc">College-educated professionals</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Revenue Priority</div>
+      <div class="metric-value">High CPM</div>
+      <div class="metric-desc">Finance/Business niche</div>
+    </div>
+  </div>
+</section>
+
+<!-- Episode Structure -->
+<section>
+  <h2>Episode Format</h2>
+  <p style="margin-bottom: 2rem;">Five-act narrative arc designed for maximum engagement and narrative impact.</p>
+  <div class="workflow">
+    <div class="workflow-step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h4>Cold Open</h4>
+        <p>Foreshadow the lowest moment. Hook viewers by highlighting what's at stake.</p>
+      </div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h4>The Beginning</h4>
+        <p>Establish setting, players, motivations, and dreams. Build empathy and context.</p>
+      </div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h4>Fame & Fortune</h4>
+        <p>Examine the deals, decisions, and events that propelled the subject to success.</p>
+      </div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h4>Downfall & Struggle</h4>
+        <p>Deep dive into setbacks, adversity, and the turning-point decisions that followed.</p>
+      </div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <h4>Where They Are Today</h4>
+        <p>Day-in-the-life footage revealing the contemporary reality of the subject.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Highest CPM Niches -->
+<section>
+  <h2>Market Position: Highest CPM Niches</h2>
+  <p style="margin-bottom: 2rem;">Finance & Business commands top-tier advertising rates. Our positioning:</p>
+
+  <div class="niche-rank">
+    <div class="rank-num">🥇</div>
+    <div class="rank-info">
+      <strong>Finance & Business</strong>
+      <div style="color: var(--muted); font-size: 0.9rem;">Our primary focus</div>
+    </div>
+    <div class="rank-stars">⭐⭐⭐⭐⭐</div>
+  </div>
+
+  <div class="niche-rank">
+    <div class="rank-num">🥈</div>
+    <div class="rank-info">
+      <strong>Technology & AI</strong>
+      <div style="color: var(--muted); font-size: 0.9rem;">Secondary sponsorship angle</div>
+    </div>
+    <div class="rank-stars">⭐⭐⭐⭐⭐</div>
+  </div>
+
+  <div class="niche-rank">
+    <div class="rank-num">🥉</div>
+    <div class="rank-info">
+      <strong>Self Improvement</strong>
+      <div style="color: var(--muted); font-size: 0.9rem;">Resilience narrative angle</div>
+    </div>
+    <div class="rank-stars">⭐⭐⭐⭐⭐</div>
+  </div>
+</section>
+
+<!-- Revenue Model -->
+<section>
+  <h2>Revenue Model Breakdown</h2>
+  <p style="margin-bottom: 3rem;">Diversified income streams with tiered growth potential.</p>
+
+  <div class="revenue-model">
+    <div class="revenue-item">
+      <h4>AdSense</h4>
+      <div class="revenue-bar">
+        <div class="revenue-fill" style="width: 30%; background: #d96b6b;"></div>
+      </div>
+      <div class="revenue-range">20–40%</div>
+    </div>
+    <div class="revenue-item">
+      <h4>Sponsorships</h4>
+      <div class="revenue-bar">
+        <div class="revenue-fill" style="width: 40%; background: #9184d9;"></div>
+      </div>
+      <div class="revenue-range">30–50%</div>
+    </div>
+    <div class="revenue-item">
+      <h4>Affiliate Sales</h4>
+      <div class="revenue-bar">
+        <div class="revenue-fill" style="width: 12%; background: #63c295;"></div>
+      </div>
+      <div class="revenue-range">5–20%</div>
+    </div>
+    <div class="revenue-item">
+      <h4>Memberships</h4>
+      <div class="revenue-bar">
+        <div class="revenue-fill" style="width: 12%; background: var(--accent);"></div>
+      </div>
+      <div class="revenue-range">5–20%</div>
+    </div>
+    <div class="revenue-item">
+      <h4>Merch & Licensing</h4>
+      <div class="revenue-bar">
+        <div class="revenue-fill" style="width: 10%; background: var(--up);"></div>
+      </div>
+      <div class="revenue-range">5–15%</div>
+    </div>
+    <div class="revenue-item">
+      <h4>Streaming Rights</h4>
+      <div class="revenue-bar">
+        <div class="revenue-fill" style="width: 8%; background: var(--down);"></div>
+      </div>
+      <div class="revenue-range">Variable (High Upside)</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Best Sponsorship Categories:</strong> AI, Finance, Investing, SaaS, Productivity Apps, Education, Insurance, B2B Software
+  </div>
+</section>
+
+<!-- Key Performance Indicators -->
+<section>
+  <h2>Success Metrics (KPIs)</h2>
+  <p style="margin-bottom: 2rem;">Target benchmarks for sustainable growth and audience health.</p>
+
+  <table class="kpi-table">
+    <thead>
+      <tr>
+        <th>Metric</th>
+        <th>Target</th>
+        <th>Rationale</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Click-Through Rate (CTR)</strong></td>
+        <td>8–12%</td>
+        <td>Premium thumbnail & title execution</td>
+      </tr>
+      <tr>
+        <td><strong>Average View Duration</strong></td>
+        <td>50–70%</td>
+        <td>Compelling narrative structure</td>
+      </tr>
+      <tr>
+        <td><strong>Audience Retention</strong></td>
+        <td>60%+</td>
+        <td>Watch time is highest priority metric</td>
+      </tr>
+      <tr>
+        <td><strong>Subscriber Conversion</strong></td>
+        <td>2–5%</td>
+        <td>Brand loyalty & repeat viewers</td>
+      </tr>
+      <tr>
+        <td><strong>Total Watch Time</strong></td>
+        <td>Maximize</td>
+        <td>YouTube's ranking algorithm priority</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Production Quality Foundation:</strong> 4K cinematography, lavalier & shotgun audio, motivated lighting,
+    dynamic b-roll, motion graphics, sound design, and color grading set the premium standard.
+  </div>
+</section>
+
+<!-- Production Workflow -->
+<section>
+  <h2>Production Workflow</h2>
+  <p style="margin-bottom: 2rem;">Streamlined pipeline from concept to publication and analytics.</p>
+
+  <div class="workflow">
+    <div class="workflow-step">
+      <div class="step-num">→</div>
+      <div class="step-content">
+        <h4>Research & Story Development</h4>
+        <p>Deep dive into subject's financial timeline and key turning points.</p>
+      </div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">→</div>
+      <div class="step-content">
+        <h4>Outline & Interview Planning</h4>
+        <p>Structure narrative beats and identify interview subjects.</p>
+      </div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">→</div>
+      <div class="step-content">
+        <h4>Production & Logging</h4>
+        <p>Cinematic shoot with backup angles; log all footage for edit.</p>
+      </div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">→</div>
+      <div class="step-content">
+        <h4>Edit & Post</h4>
+        <p>Assemble narrative, add graphics, sound design, color grade.</p>
+      </div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">→</div>
+      <div class="step-content">
+        <h4>Publish & Engage</h4>
+        <p>Optimize thumbnail/SEO, publish, monitor analytics and community.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trend Coaster Integration -->
+<section>
+  <h2>Trend Coaster: 3D Financial Visualization</h2>
+  <p style="margin-bottom: 2rem;">
+    A signature visual element that transforms financial data into an immersive 3D roller coaster experience.
+    Perfect for opening sequences, phase transitions, and premium licensing content.
+  </p>
+
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-label">Technology</div>
+      <div class="metric-value">Three.js</div>
+      <div class="metric-desc">WebGL 3D graphics, deterministic rendering</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Duration</div>
+      <div class="metric-value">24 sec</div>
+      <div class="metric-desc">Fully seekable, export-ready</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Data Visualization</div>
+      <div class="metric-value">Slope Coloring</div>
+      <div class="metric-desc">Green (up) • Red (down)</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Camera Modes</div>
+      <div class="metric-value">3 Types</div>
+      <div class="metric-desc">First-person, Orbit, Wide</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Use Cases:</strong> Opening visual hook for episode net-worth trajectory, chapter transitions (boom/bust phases),
+    animated graphics for broadcast, streaming, and licensing partnerships.
+  </div>
+</section>
+
+<!-- Multi-Platform Strategy -->
+<section>
+  <h2>Multi-Platform Repurposing</h2>
+  <p style="margin-bottom: 2rem;">Every episode becomes a library asset with compounding value.</p>
+
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-label">YouTube</div>
+      <div class="metric-value">25–40 min</div>
+      <div class="metric-desc">Premium episodes + shorts</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Streaming</div>
+      <div class="metric-value">Netflix, Disney+</div>
+      <div class="metric-desc">Broadcast-quality licensing</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Podcast</div>
+      <div class="metric-value">Audio Edit</div>
+      <div class="metric-desc">Extended interviews & behind-the-scenes</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Articles</div>
+      <div class="metric-value">Written Deep-Dives</div>
+      <div class="metric-desc">Medium, Substack, company blog</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Educational</div>
+      <div class="metric-value">Courses & Workshops</div>
+      <div class="metric-desc">Financial literacy content</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Speaking</div>
+      <div class="metric-value">Conference Circuits</div>
+      <div class="metric-desc">Build personal brand authority</div>
+    </div>
+  </div>
+</section>
+
+<!-- Strategic Recommendation -->
+<section>
+  <h2>Strategic Framework</h2>
+  <p style="margin-bottom: 3rem;">The formula for sustainable documentary success.</p>
+
+  <div style="background: var(--surface); border: 1px solid #262a3f; border-radius: 12px; padding: 3rem; text-align: center;">
+    <div style="font-size: 1.1rem; margin-bottom: 1.5rem; color: var(--text);">
+      <strong>Great Story</strong> + <strong>Exceptional Packaging</strong><br>
+      + <strong>High Retention</strong> + <strong>Consistent Publishing</strong><br>
+      + <strong>Diversified Revenue</strong> = <strong>Sustainable Brand</strong>
+    </div>
+    <div style="font-size: 0.9rem; color: var(--muted); line-height: 1.8;">
+      Build television-quality documentaries designed for YouTube first.<br>
+      Every episode is a compounding asset in a library that grows in value over time.<br>
+      <br>
+      <strong style="color: var(--accent);">Philosophy:</strong><br>
+      Story First • Emotion Over Information • People Over Topics<br>
+      Retention Over Runtime • Brand Over Viral Moments
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>Spent: Net Worth Documentary Series — Strategic Handoff</p>
+  <p style="font-size: 0.9rem; margin-top: 1rem;">Built with Three.js visualization, Nocturne design system, and cinematic production standards.</p>
+</footer>
+
+<!-- Three.js for hero animation -->
+<script src="./src/trend-coaster.js"></script>
+<script src="./src/hero-animation.js"></script>
+
+</body>
+</html>
