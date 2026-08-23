@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Spent: Net Worth Documentary Series — Strategic Handoff</title>
+  <title>SPENT — Net Worth | Documentary Series Strategic Handoff</title>
+  <meta name="description" content="Strategic handoff for SPENT (working title: Net Worth) — an evergreen YouTube documentary series profiling celebrities through the prism of their spending habits.">
+  <meta name="theme-color" content="#0a0b12">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/spent-logo-icon-64.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/spent-logo-icon-512.png">
+  <link rel="apple-touch-icon" href="/assets/spent-logo-icon-180.png">
+  <link rel="preload" as="image" href="/assets/spent-logo-3d@1200.png"
+        imagesrcset="/assets/spent-logo-3d@600.png 600w, /assets/spent-logo-3d@1200.png 1200w, /assets/spent-logo-3d.png 2400w"
+        imagesizes="(max-width: 480px) 86vw, (max-width: 768px) 78vw, (max-width: 1024px) 72vw, min(720px, 54vw)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -24,11 +32,41 @@
       --up: #63c295;
       --down: #d96b6b;
 
+      /* --------------------------------------------------------------
+         Currency green — sampled directly from the 3D SPENT wordmark.
+         This is now the PRIMARY brand accent. See README "Palette".
+         -------------------------------------------------------------- */
+      --currency-900: #1f2417;
+      --currency-800: #2f3626;
+      --currency-700: #414734;
+      --currency-600: #5c6349;
+      --currency-500: #7f8767;
+      --currency-400: #949c7d;
+      --currency-300: #adb495;
+      --currency-200: #c8cbb0;
+
+      /* Currency paper — the engraved plate stock the wordmark sits on */
+      --paper-100: #f1e7bf;
+      --paper-200: #e0dcb8;
+      --paper-300: #c9c69f;
+
+      /* Alpha derivatives of the green, for borders/fields/glows */
+      --currency-line: rgba(148, 156, 125, 0.16);
+      --currency-line-strong: rgba(148, 156, 125, 0.42);
+      --currency-field: rgba(90, 99, 73, 0.14);
+      --currency-glow: rgba(127, 135, 103, 0.22);
+
       /* Aliases */
       --bg: var(--ink-950);
       --surface: var(--ink-900);
-      --accent: var(--gold-500);
+      /* Structure/chrome accent: green. Gold defers to it. */
+      --accent: var(--currency-400);
+      --accent-strong: var(--currency-300);
+      /* Money-figure accent: gold. Numerals ONLY — never chrome. */
+      --accent-figure: var(--gold-300);
+      --accent-cool: var(--ice-400);
       --blur-glass: rgba(10, 11, 18, 0.8);
+      --header-h: 64px;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; height: 100%; overflow-x: hidden; }
@@ -39,11 +77,86 @@
       line-height: 1.6;
     }
 
-    /* Hero Section */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+    }
+
+    /* ---------------- Sticky header ---------------- */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 0 clamp(16px, 3vw, 40px);
+      background: rgba(10, 11, 18, 0.74);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      backdrop-filter: blur(16px) saturate(140%);
+      border-bottom: 1px solid var(--currency-line);
+      transform: translateY(-100%);
+      opacity: 0;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+    }
+    .site-header.is-visible { transform: none; opacity: 1; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+      flex-shrink: 0;
+    }
+    .brand-plate {
+      display: block;
+      width: 58px;
+      height: 30px;
+      overflow: hidden;
+      border-radius: 2px;
+      box-shadow: 0 0 0 1px rgba(241, 231, 191, 0.16), 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+    .brand-plate img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .brand-text {
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--currency-300);
+      white-space: nowrap;
+      padding-left: 14px;
+      border-left: 1px solid var(--currency-line);
+    }
+    .site-nav {
+      margin-left: auto;
+      display: flex;
+      gap: clamp(14px, 2vw, 28px);
+    }
+    .site-nav a {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+    .site-nav a:hover,
+    .site-nav a:focus-visible { color: var(--accent-strong); border-bottom-color: var(--currency-line-strong); }
+    @media (max-width: 900px) {
+      .site-nav { display: none; }
+      .brand-text { font-size: 0.62rem; }
+    }
+    @media (max-width: 420px) { .brand-text { display: none; } }
+
+    /* ---------------- Hero: documentary title card ---------------- */
     .hero {
       position: relative;
       width: 100%;
       height: 100vh;
+      height: 100svh;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -57,6 +170,7 @@
       height: 100%;
       object-fit: cover;
       opacity: 0.4;
+      z-index: 0;
     }
     .hero-canvas {
       position: absolute;
@@ -69,37 +183,126 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at 50% 50%, rgba(145,132,217,0.1) 0%, rgba(10,11,18,0.85) 100%),
+        radial-gradient(circle at 50% 50%, rgba(90, 99, 73, 0.12) 0%, rgba(10,11,18,0.85) 100%),
         linear-gradient(180deg, transparent 0%, rgba(10,11,18,0.9) 100%);
       pointer-events: none;
       z-index: 1;
+    }
+    /* Sits ABOVE the coaster canvas: pools darkness where the plate lands and
+       falls off at the edges, so the animation stays crisp but never fights
+       the wordmark for attention. */
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      background:
+        radial-gradient(ellipse 62% 48% at 50% 44%, rgba(10,11,18,0.74) 0%, rgba(10,11,18,0.42) 48%, rgba(10,11,18,0) 74%),
+        radial-gradient(ellipse 118% 96% at 50% 50%, rgba(10,11,18,0) 38%, rgba(10,11,18,0.55) 78%, rgba(10,11,18,0.9) 100%),
+        linear-gradient(180deg, rgba(10,11,18,0.6) 0%, rgba(10,11,18,0) 22%, rgba(10,11,18,0) 58%, rgba(10,11,18,0.94) 100%);
     }
     .hero-content {
       position: relative;
       z-index: 10;
       text-align: center;
-      color: white;
-      text-shadow: 0 4px 30px rgba(0,0,0,0.7);
+      width: min(1100px, 100%);
+      padding: 0 clamp(20px, 5vw, 60px);
     }
-    .hero-content h1 {
-      font-size: clamp(2rem, 8vw, 4.5rem);
-      margin: 0 0 0.5rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    .hero-content p {
-      font-size: clamp(1rem, 2.5vw, 1.5rem);
-      margin: 0;
-      color: var(--muted);
+    .hero-eyebrow {
+      margin: 0 0 clamp(1.1rem, 3.2vh, 2.2rem);
+      font-size: clamp(0.6rem, 1.5vw, 0.78rem);
       font-weight: 500;
+      letter-spacing: 0.42em;
+      text-indent: 0.42em;
+      text-transform: uppercase;
+      color: var(--currency-300);
+      text-shadow: 0 2px 18px rgba(0,0,0,0.9);
+      animation: heroFade 1s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
     }
+    .hero-title { margin: 0; font-size: 0; line-height: 0; }
+    /* The wordmark ships as an opaque engraved plate on currency stock, so it is
+       staged as a physical plate — bevelled edge, sheen, cast shadow — rather
+       than pretended to be a floating cutout. */
+    .hero-plate {
+      display: block;
+      position: relative;
+      width: min(720px, 54vw);
+      margin: 0 auto;
+      border-radius: 3px;
+      animation: plateIn 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+      box-shadow:
+        0 0 0 1px rgba(241, 231, 191, 0.2),
+        0 30px 70px -22px rgba(0, 0, 0, 0.92),
+        0 70px 150px -50px rgba(31, 36, 23, 0.8);
+    }
+    .hero-plate::before {
+      content: '';
+      position: absolute;
+      inset: -16% -12%;
+      z-index: -1;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 50% 50%, rgba(10,11,18,0.9) 0%, rgba(10,11,18,0.55) 52%, rgba(10,11,18,0) 76%);
+      filter: blur(26px);
+    }
+    .hero-plate::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 3px;
+      pointer-events: none;
+      background: linear-gradient(178deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0) 26%, rgba(10,11,18,0) 68%, rgba(10,11,18,0.14) 100%);
+      box-shadow:
+        inset 0 0 0 1px rgba(10, 11, 18, 0.35),
+        inset 0 0 70px rgba(47, 54, 38, 0.28);
+    }
+    .hero-logo {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 3px;
+      animation: plateFocus 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+    }
+    .hero-rule {
+      width: clamp(52px, 10vw, 120px);
+      height: 1px;
+      margin: clamp(1.4rem, 3.4vh, 2.4rem) auto clamp(1.1rem, 2.6vh, 1.7rem);
+      background: linear-gradient(90deg, transparent, var(--currency-500), transparent);
+      animation: ruleIn 1s cubic-bezier(0.16, 1, 0.3, 1) 1.15s both;
+    }
+    .hero-sub {
+      margin: 0;
+      font-size: clamp(0.9rem, 2vw, 1.25rem);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--paper-300);
+      text-shadow: 0 2px 24px rgba(0,0,0,0.9);
+      animation: heroFade 1s cubic-bezier(0.16, 1, 0.3, 1) 1.3s both;
+    }
+    @keyframes plateIn {
+      from { opacity: 0; transform: translateY(16px) scale(1.035); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes plateFocus {
+      from { filter: blur(7px); }
+      to   { filter: blur(0); }
+    }
+    @keyframes heroFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes ruleIn {
+      from { opacity: 0; transform: scaleX(0.25); }
+      to   { opacity: 1; transform: none; }
+    }
+
     .scroll-hint {
       position: absolute;
       bottom: 40px;
       left: 50%;
       transform: translateX(-50%);
+      z-index: 10;
       text-align: center;
-      color: var(--muted);
+      color: var(--currency-400);
       font-size: 12px;
       letter-spacing: 0.15em;
       text-transform: uppercase;
@@ -116,12 +319,24 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
+      scroll-margin-top: var(--header-h);
     }
 
     h2 {
       font-size: clamp(2rem, 5vw, 3.5rem);
       margin: 0 0 1.5rem;
       letter-spacing: -0.015em;
+      position: relative;
+      padding-top: 1.25rem;
+    }
+    /* Section headers are marked by the green, not by gold. */
+    h2::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 56px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--currency-400), var(--currency-700));
     }
 
     /* Metrics Grid */
@@ -133,21 +348,23 @@
     }
     .metric-card {
       background: var(--surface);
-      border: 1px solid #262a3f;
+      border: 1px solid var(--currency-line);
       border-radius: 12px;
       padding: 30px;
       text-align: center;
-      transition: all 0.3s ease;
+      transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
     }
     .metric-card:hover {
-      border-color: var(--gold-500);
+      border-color: var(--currency-line-strong);
       transform: translateY(-5px);
-      box-shadow: 0 8px 24px rgba(212, 181, 116, 0.1);
+      box-shadow: 0 8px 28px var(--currency-glow);
     }
+    /* Gold is reserved for money figures — and appears only against plain ink,
+       never in a field where full-strength green is also present. */
     .metric-value {
       font-size: 2.5rem;
       font-weight: 700;
-      color: var(--gold-300);
+      color: var(--accent-figure);
       margin: 1rem 0;
       font-variant-numeric: tabular-nums;
       text-shadow: 0 0 20px rgba(233, 208, 160, 0.2);
@@ -172,15 +389,20 @@
       margin: 3rem 0;
     }
     .revenue-item {
-      background: linear-gradient(135deg, rgba(145, 132, 217, 0.1) 0%, rgba(99, 194, 149, 0.05) 100%);
-      border: 1px solid rgba(145, 132, 217, 0.2);
+      background: linear-gradient(135deg, var(--currency-field) 0%, rgba(90, 99, 73, 0.04) 100%);
+      border: 1px solid var(--currency-line);
       border-radius: 8px;
       padding: 20px;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .revenue-item:hover {
+      border-color: var(--currency-line-strong);
+      box-shadow: 0 6px 22px var(--currency-glow);
     }
     .revenue-item h4 {
       margin: 0 0 1rem;
       font-size: 1rem;
-      color: var(--accent);
+      color: var(--accent-strong);
       text-transform: uppercase;
       letter-spacing: 0.08em;
     }
@@ -194,13 +416,15 @@
     }
     .revenue-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--up));
+      background: linear-gradient(90deg, var(--currency-600), var(--currency-300));
       animation: fillBar 1s ease-out forwards;
     }
     @keyframes fillBar { from { width: 0; } }
     .revenue-range {
       font-size: 0.85rem;
-      color: var(--muted);
+      color: var(--accent-figure);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
     }
 
     /* Timeline/Workflow */
@@ -225,14 +449,15 @@
     .step-num {
       min-width: 50px;
       height: 50px;
-      background: var(--accent);
+      background: linear-gradient(160deg, var(--currency-300), var(--currency-600));
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      color: var(--bg);
+      color: var(--ink-950);
       flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(31, 36, 23, 0.6);
     }
     .step-content h4 {
       margin: 0 0 0.5rem;
@@ -252,16 +477,26 @@
     .kpi-table th {
       text-align: left;
       padding: 1rem;
-      border-bottom: 2px solid var(--accent);
+      border-bottom: 2px solid var(--currency-500);
       font-weight: 600;
-      color: var(--accent);
+      color: var(--accent-strong);
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
     }
     .kpi-table td {
       padding: 1rem;
-      border-bottom: 1px solid #262a3f;
+      border-bottom: 1px solid var(--currency-line);
     }
-    .kpi-table tr:hover {
-      background: rgba(145, 132, 217, 0.05);
+    .kpi-table tbody tr:hover {
+      background: var(--currency-field);
+    }
+    /* Target column carries the money figure, so it takes the gold. */
+    .kpi-table td:nth-child(2) {
+      color: var(--accent-figure);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     /* Niche Rankings */
@@ -271,13 +506,19 @@
       gap: 20px;
       padding: 1rem;
       background: var(--surface);
+      border: 1px solid var(--currency-line);
+      border-left: 3px solid var(--currency-600);
       border-radius: 8px;
       margin: 1rem 0;
+      transition: border-left-color 0.3s ease, background 0.3s ease;
+    }
+    .niche-rank:hover {
+      border-left-color: var(--currency-300);
+      background: var(--ink-800);
     }
     .rank-num {
       font-size: 1.5rem;
       font-weight: 700;
-      color: var(--accent);
       min-width: 40px;
     }
     .rank-info { flex: 1; }
@@ -289,25 +530,56 @@
 
     /* Callouts */
     .callout {
-      background: rgba(145, 132, 217, 0.15);
-      border-left: 4px solid var(--accent);
+      background: var(--currency-field);
+      border: 1px solid var(--currency-line);
+      border-left: 4px solid var(--currency-500);
       padding: 1.5rem;
       border-radius: 4px;
       margin: 2rem 0;
     }
     .callout strong {
-      color: var(--accent);
+      color: var(--accent-strong);
     }
 
     /* Footer */
     footer {
-      padding: 4rem 2rem;
+      padding: 5rem 2rem 4rem;
       text-align: center;
       color: var(--muted);
-      border-top: 1px solid #262a3f;
+      border-top: 1px solid var(--currency-line);
+    }
+    .footer-plate {
+      display: block;
+      position: relative;
+      width: min(320px, 62vw);
+      margin: 0 auto 2.5rem;
+      border-radius: 3px;
+      box-shadow:
+        0 0 0 1px rgba(241, 231, 191, 0.14),
+        0 18px 44px -18px rgba(0, 0, 0, 0.9);
+    }
+    .footer-plate::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 3px;
+      pointer-events: none;
+      box-shadow: inset 0 0 0 1px rgba(10, 11, 18, 0.32), inset 0 0 50px rgba(47, 54, 38, 0.3);
+    }
+    .footer-plate img { display: block; width: 100%; height: auto; border-radius: 3px; }
+    .footer-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.34em;
+      text-indent: 0.34em;
+      text-transform: uppercase;
+      color: var(--currency-400);
+      margin: 0 0 1.5rem;
     }
 
     /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-plate { width: min(680px, 72vw); }
+    }
     @media (max-width: 768px) {
       section {
         padding: 60px 30px;
@@ -322,27 +594,80 @@
         flex-direction: column;
         gap: 15px;
       }
+      .hero-plate { width: 78vw; }
+      .kpi-table, .kpi-table tbody, .kpi-table tr, .kpi-table td { display: block; width: 100%; }
+      .kpi-table thead { display: none; }
+      .kpi-table tr { padding: 0.5rem 0 1rem; border-bottom: 1px solid var(--currency-line); }
+      .kpi-table td { border-bottom: 0; padding: 0.35rem 0; }
+    }
+    @media (max-width: 480px) {
+      .hero-plate { width: 86vw; }
+      .hero-eyebrow { letter-spacing: 0.28em; text-indent: 0.28em; }
+      .scroll-hint { bottom: 24px; font-size: 11px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+      html { scroll-behavior: auto !important; }
     }
   </style>
 </head>
 <body>
 
+<!-- Sticky header (revealed once the hero scrolls away) -->
+<header class="site-header" id="site-header">
+  <a class="brand" href="#top" aria-label="SPENT — back to top">
+    <span class="brand-plate">
+      <img src="/assets/spent-logo-3d@300.png" alt="" width="300" height="169" decoding="async">
+    </span>
+    <span class="brand-text">Net Worth · Strategic Handoff</span>
+  </a>
+  <nav class="site-nav" aria-label="Section navigation">
+    <a href="#concept">Concept</a>
+    <a href="#format">Format</a>
+    <a href="#revenue">Revenue</a>
+    <a href="#kpis">KPIs</a>
+    <a href="#workflow">Workflow</a>
+    <a href="#platforms">Platforms</a>
+  </nav>
+</header>
+
 <!-- Hero Section with Trend Coaster -->
-<section class="hero">
+<section class="hero" id="top">
   <video class="hero-video" autoplay muted loop playsinline>
-    <source src="./src/trend-coaster.mp4" type="video/mp4">
+    <source src="/trend-coaster.mp4" type="video/mp4">
   </video>
   <div id="hero-container" class="hero-canvas"></div>
   <div class="hero-overlay"></div>
+  <div class="hero-vignette"></div>
   <div class="hero-content">
-    <h1>Spent</h1>
-    <p>Net Worth — YouTube Documentary Series Handoff</p>
+    <p class="hero-eyebrow">An evergreen documentary series</p>
+    <h1 class="hero-title">
+      <span class="sr-only">Spent</span>
+      <span class="hero-plate">
+        <img class="hero-logo"
+             src="/assets/spent-logo-3d@1200.png"
+             srcset="/assets/spent-logo-3d@600.png 600w,
+                     /assets/spent-logo-3d@1200.png 1200w,
+                     /assets/spent-logo-3d.png 2400w"
+             sizes="(max-width: 480px) 86vw, (max-width: 768px) 78vw, (max-width: 1024px) 72vw, min(720px, 54vw)"
+             width="2400" height="1350"
+             alt="SPENT"
+             fetchpriority="high" decoding="async">
+      </span>
+    </h1>
+    <div class="hero-rule"></div>
+    <p class="hero-sub">Net&nbsp;Worth — YouTube Documentary Series Handoff</p>
   </div>
   <div class="scroll-hint">SCROLL TO EXPLORE</div>
 </section>
 
 <!-- Project Overview -->
-<section>
+<section id="concept">
   <h2>The Concept</h2>
   <p>
     An evergreen YouTube documentary series profiling celebrities through the prism of their spending habits.
